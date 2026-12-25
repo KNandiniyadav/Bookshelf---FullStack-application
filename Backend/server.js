@@ -1,9 +1,11 @@
 const express = require("express");
 const app = express();
 const db = require("./database");
+const path = require("path");
 
 app.use(express.json());
-const port = 3000;
+app.use(express.static(path.join(__dirname, "../Frontend")));
+const PORT = process.env.PORT || 3000;
 
 app.get("/books", (req, res) => {
   const sql = "select * from books";
@@ -115,6 +117,6 @@ app.delete("/books/:id", (req, res) => {
   });
 });
 
-app.listen(port, () => {
-  console.log(`Server listening on port : ${port}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server running on port ${PORT}`);
 });
