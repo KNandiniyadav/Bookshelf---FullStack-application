@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Book Shelf</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Book Shelf</h1>
+
+    <section>
+      <h2>Add a New Book</h2>
+
+      <form id="book-form">
+        <input type="text" id="title" placeholder="Book title" required />
+        <input type="text" id="author" placeholder="Author" required />
+        <input
+          type="number"
+          id="year"
+          placeholder="Publication year"
+          required
+        />
+        <button type="submit">Add Book</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>My Books</h2>
+      <div id="book-container"></div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
