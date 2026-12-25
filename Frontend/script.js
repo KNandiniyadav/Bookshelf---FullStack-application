@@ -3,7 +3,7 @@ const bookForm = document.querySelector("#book-form");
 
 // GET: Retrieve and display all books
 function loadBooks() {
-  fetch("http://localhost:3000/books")
+  fetch("/books")
     .then((response) => {
       if (!response.ok) {
         throw new Error("Failed to retrieve books");
@@ -58,7 +58,7 @@ function loadBooks() {
 
 // GET: Retrieve one book by ID
 function getBookById(id) {
-  fetch(`http://localhost:3000/books/${id}`)
+  fetch(`/books/${id}`)
     .then((response) => {
       if (!response.ok) {
         throw new Error("Book not found");
@@ -83,7 +83,7 @@ bookForm.addEventListener("submit", (event) => {
     year: Number(document.querySelector("#year").value),
   };
 
-  fetch("http://localhost:3000/books", {
+  fetch("/books", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -121,7 +121,7 @@ function updateBook(id) {
     year: Number(year),
   };
 
-  fetch(`http://localhost:3000/books/${id}`, {
+  fetch(`/books/${id}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -147,7 +147,7 @@ function deleteBook(id) {
 
   if (!confirmation) return;
 
-  fetch(`http://localhost:3000/books/${id}`, {
+  fetch(`/books/${id}`, {
     method: "DELETE",
   })
     .then((response) => {
